@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Brandon Tran — Personal Website</title>
+  <meta name="description" content="Brandon Tran — MIS & SCM @ UH Bauer | Technology Risk Consulting | Analytics & Operations." />
+  <meta property="og:title" content="Brandon Tran — Personal Website" />
+  <meta property="og:description" content="MIS & SCM @ UH Bauer | Technology Risk Consulting | Analytics & Operations." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0f172a" />
+  <style>
+    :root{
+      --bg: #0b1020;
+      --panel: #0f172a;
+      --muted: #94a3b8;
+      --text: #e2e8f0;
+      --accent: #60a5fa;
+      --accent-2: #34d399;
+      --chip: #1f2937;
+      --ring: 0 0 0 3px rgba(96,165,250,0.35);
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    @media (prefers-color-scheme: light){
+      :root{ --bg:#f8fafc; --panel:#ffffff; --muted:#475569; --text:#0f172a; --chip:#eef2ff; }
+      body.light{ --bg:#f8fafc; --panel:#ffffff; --muted:#475569; --text:#0f172a; --chip:#eef2ff; }
+    }
+    *{ box-sizing:border-box }
+    html,body{ height:100% }
+    body{ margin:0; font:16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial, sans-serif; background:var(--bg); color:var(--text); }
+    a{ color:var(--accent); text-decoration:none }
+    a:hover{ text-decoration:underline }
+    .wrap{ display:grid; grid-template-columns: 320px 1fr; gap:24px; max-width:1200px; padding:24px; margin-inline:auto }
+    @media (max-width: 980px){ .wrap{ grid-template-columns: 1fr; } }
+
+    /* Sidebar */
+    .side{ position:sticky; top:24px; align-self:start; background:var(--panel); border-radius:20px; padding:22px; box-shadow:var(--shadow); }
+    .pfp{ width:96px; height:96px; border-radius:50%; object-fit:cover; border:3px solid rgba(255,255,255,.12); }
+    .name{ margin:12px 0 4px; font-size:28px; font-weight:800; letter-spacing:.2px }
+    .role{ color:var(--muted); margin:0 0 12px }
+    .chips{ display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 16px }
+    .chip{ background:var(--chip); color:var(--text); padding:6px 10px; border-radius:999px; font-size:12px }
+    .btn{ display:inline-flex; align-items:center; gap:8px; background:var(--accent); color:#0b1020; font-weight:700; border:none; padding:10px 14px; border-radius:12px; cursor:pointer; box-shadow:var(--shadow); }
+    .btn.secondary{ background:transparent; color:var(--text); border:1px solid rgba(148,163,184,.25) }
+    .btn:focus{ outline: none; box-shadow: var(--ring); }
+    .btn-row{ display:flex; gap:10px; flex-wrap:wrap; }
+    .nav{ margin-top:18px; padding-top:16px; border-top:1px dashed rgba(148,163,184,.25); }
+    .nav a{ display:block; padding:8px 6px; border-radius:8px; color:var(--muted) }
+    .nav a.active, .nav a:focus{ color:var(--text); background:rgba(148,163,184,.12); outline:none }
+    .small{ font-size:12px; color:var(--muted) }
+
+    /* Main content */
+    .main{ display:flex; flex-direction:column; gap:16px }
+    section{ background:var(--panel); border-radius:20px; padding:22px; box-shadow:var(--shadow); scroll-margin-top:20px }
+    h2{ margin:0 0 6px; font-size:22px }
+    .sub{ color:var(--muted); margin:0 0 16px; font-size:14px }
+
+    .exp{ display:grid; gap:14px }
+    .card{ border:1px solid rgba(148,163,184,.18); border-radius:16px; padding:16px }
+    .card h3{ margin:0 0 4px; font-size:18px }
+    .meta{ display:flex; flex-wrap:wrap; gap:10px; color:var(--muted); font-size:13px }
+    ul{ margin:10px 0 0 18px }
+    li{ margin:6px 0 }
+
+    .grid{ display:grid; gap:12px; grid-template-columns: repeat(2, minmax(0,1fr)); }
+    @media (max-width:720px){ .grid{ grid-template-columns: 1fr } }
+
+    .skillbar{ display:flex; align-items:center; gap:10px }
+    .bar{ flex:1; height:8px; background:rgba(148,163,184,.25); border-radius:99px; overflow:hidden }
+    .bar > span{ display:block; height:100%; background:linear-gradient(90deg, var(--accent), var(--accent-2)); }
+
+    .kbd{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-size:12px; background: #0b1222; color:#d1e1ff; padding:2px 6px; border-radius:6px; border:1px solid rgba(148,163,184,.25) }
+
+    .footer{ text-align:center; color:var(--muted); font-size:13px; padding:24px 0 }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <aside class="side" aria-label="Sidebar">
+      <img class="pfp" src="https://avatars.githubusercontent.com/u/9919?s=200&v=4" alt="Profile photo placeholder" />
+      <div class="name">Brandon Tran</div>
+      <p class="role">MIS & SCM @ UH Bauer • Tech Risk & Analytics</p>
+      <div class="chips" aria-label="Key skills">
+        <span class="chip">Technology Risk</span>
+        <span class="chip">SAP • ERP</span>
+        <span class="chip">Power BI</span>
+        <span class="chip">SQL • Python</span>
+        <span class="chip">Operations</span>
+      </div>
+      <div class="btn-row">
+        <a class="btn" href="#contact" aria-label="Contact Brandon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 5a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5Zm3-.5h14a.5.5 0 0 1 .5.5v.379l-7.646 5.735a2 2 0 0 1-2.208 0L4.5 5.879V5a.5.5 0 0 1 .5-.5Zm14.5 3.8-5.92 4.438a4 4 0 0 1-4.16 0L3 8.3V19a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V8.3Z"/></svg>
+          Contact
+        </a>
+        <a class="btn secondary" href="#resume" aria-label="Jump to resume">Résumé</a>
+      </div>
+      <nav class="nav" aria-label="Section navigation">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#resume">Résumé</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <p class="small">Houston, TX · <a href="mailto:brandon.tran@example.com">brandon.tran@example.com</a><br>
+      <a href="https://www.linkedin.com/in/btran123" target="_blank" rel="noreferrer">LinkedIn</a> · <a href="#" onclick="toggleTheme();return false">Toggle theme</a></p>
+    </aside>
+
+    <main class="main" id="content">
+      <section id="about" aria-labelledby="about-h">
+        <h2 id="about-h">About</h2>
+        <p class="sub">Human first, metrics next. I like turning messy processes into clean, measurable systems.</p>
+        <p>Junior at the University of Houston (C.T. Bauer College of Business) double‑majoring in Management Information Systems and Supply Chain Management. I focus on Technology Risk Consulting, analytics, and ERP tooling. Previously improved service ops as a Server Team Lead and ran operations as a Washateria GM — so I bring both boardroom <span class="kbd">SQL</span> and back‑of‑house grit.</p>
+      </section>
+
+      <section id="experience" aria-labelledby="exp-h">
+        <h2 id="exp-h">Experience</h2>
+        <p class="sub">Highlights by role with outcome‑oriented bullets (XYZ formula).</p>
+        <div class="exp">
+          <article class="card">
+            <h3>Technology Risk Consulting Intern — RSM</h3>
+            <div class="meta">Houston, TX · Summer 2026 · Risk Consulting (TRC)</div>
+            <ul>
+              <li>Supported ITGC and business process controls testing across client environments; built concise test scripts to reduce rework by ~20%.</li>
+              <li>Automated evidence tracking using Excel/VBA and checklists, shortening cycle time by ~15% over the engagement.</li>
+              <li>Partnered with teams on walkthroughs and risk/control matrices; clarified KPIs and owners to improve findings closure rates.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Business Intern — Endress+Hauser (Gas Measurement)</h3>
+            <div class="meta">Houston, TX · Summer 2025</div>
+            <ul>
+              <li>Analyzed 120k+ expedited order lines; surfaced drivers and built a Power BI dashboard that guided actions to cut expedite volume by ~25%.</li>
+              <li>Introduced barcode scanning to reduce manual entry by ~75%, improving on‑time processing and data quality.</li>
+              <li>Outlined SAP/ERP integration roadmap and metrics to enable end‑to‑end order visibility.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>General Manager — Kirkwood Washateria</h3>
+            <div class="meta">Houston, TX · 2024–Present</div>
+            <ul>
+              <li>Implemented digital inventory & task boards, improving stock accuracy and cutting waste by ~30%.</li>
+              <li>Hired, scheduled, and coached staff; stabilized weekend throughput during peak hours.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Server Team Leader — Sushi Masa</h3>
+            <div class="meta">Houston, TX · 2023–2024</div>
+            <ul>
+              <li>Led 6–8 servers in high‑volume service; tightened handoff and expo flow to boost table turns during rushes.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="projects" aria-labelledby="proj-h">
+        <h2 id="proj-h">Projects</h2>
+        <p class="sub">Selected work that intersects business, consulting, technology, and AI.</p>
+        <div class="grid">
+          <div class="card">
+            <h3>Meta Case — Reviewer Rotation & KPI Suite</h3>
+            <div class="meta">ABSA Case Competition · Fall 2025</div>
+            <ul>
+              <li>Proposed rotational system for content reviewers with skill‑based routing and feedback loops to reduce backlog volatility.</li>
+              <li>Outlined dashboard KPIs (SLA hit rate, re‑review %, learning curves) and a staged back‑prop improvement plan.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>CUBIO Innovation Center — Startup Ops & Analytics</h3>
+            <div class="meta">Consulting project · 2024–2025</div>
+            <ul>
+              <li>Identified 10+ biomedical startups; built Power BI trackers for pipeline, funding stage, and partner mapping.</li>
+              <li>Drafted audit‑prep checklists and data standards to accelerate diligence.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="skills" aria-labelledby="skills-h">
+        <h2 id="skills-h">Skills</h2>
+        <p class="sub">Tools I use regularly. (Self‑rated focus areas)</p>
+        <div class="grid" role="list">
+          <div class="card" role="listitem">
+            <h3>Risk & Controls</h3>
+            <div class="skillbar"><span>ITGC / SOX / BPM</span><div class="bar" aria-hidden="true"><span style="width:82%"></span></div></div>
+            <div class="skillbar"><span>RACM / Walkthroughs</span><div class="bar"><span style="width:78%"></span></div></div>
+          </div>
+          <div class="card" role="listitem">
+            <h3>Data & Analytics</h3>
+            <div class="skillbar"><span>Power BI</span><div class="bar"><span style="width:80%"></span></div></div>
+            <div class="skillbar"><span>SQL / Excel / VBA</span><div class="bar"><span style="width:85%"></span></div></div>
+          </div>
+          <div class="card" role="listitem">
+            <h3>ERP & Systems</h3>
+            <div class="skillbar"><span>SAP / ERP</span><div class="bar"><span style="width:70%"></span></div></div>
+            <div class="skillbar"><span>Process Mapping</span><div class="bar"><span style="width:76%"></span></div></div>
+          </div>
+          <div class="card" role="listitem">
+            <h3>Soft Skills</h3>
+            <div class="skillbar"><span>Client Comms</span><div class="bar"><span style="width:78%"></span></div></div>
+            <div class="skillbar"><span>Team Ops</span><div class="bar"><span style="width:82%"></span></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="education" aria-labelledby="edu-h">
+        <h2 id="edu-h">Education</h2>
+        <div class="card">
+          <h3>University of Houston — C.T. Bauer College of Business</h3>
+          <div class="meta">B.B.A. Management Information Systems & Supply Chain Management · Dean's List (Fall 2023, Spring 2024)</div>
+          <ul>
+            <li>Coursework: Financial & Managerial Accounting, Business Statistics, Professional Selling, Python & Java (planned), SAP/ERP.</li>
+            <li>Programs: Challenger Program (Rising Ambassador), ABSA competitions, mentorship & leadership workshops.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="resume" aria-labelledby="resume-h">
+        <h2 id="resume-h">Résumé</h2>
+        <p class="sub">Download the latest PDF or scan the highlights below.</p>
+        <div class="btn-row" style="margin-bottom:12px">
+          <a class="btn" href="/Brandon_Tran_Resume.pdf" download>Download PDF</a>
+          <a class="btn secondary" href="#projects">See projects</a>
+        </div>
+        <div class="card">
+          <h3>Snapshot</h3>
+          <ul>
+            <li>Incoming Technology Risk Consulting Intern @ RSM (Summer 2026).</li>
+            <li>Business Intern @ Endress+Hauser (Summer 2025): expedited analysis (120k+ lines), Power BI dashboards, barcode scanning.</li>
+            <li>Ops leadership: Washateria GM; Server Team Lead in high‑volume dining.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="contact" aria-labelledby="contact-h">
+        <h2 id="contact-h">Contact</h2>
+        <p class="sub">Let’s connect for consulting, analytics, or tech risk.</p>
+        <div class="card">
+          <p><strong>Email:</strong> <a href="mailto:brandon.tran@example.com">brandon.tran@example.com</a></p>
+          <p><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/btran123" target="_blank" rel="noreferrer">/in/btran123</a></p>
+          <p><strong>Location:</strong> Houston, TX (Central Time)</p>
+        </div>
+      </section>
+
+      <div class="footer">© <span id="yr"></span> Brandon Tran. Built with semantic HTML & vanilla CSS.</div>
+    </main>
+  </div>
+
+  <script>
+    // Active link on scroll
+    const links = [...document.querySelectorAll('.nav a')];
+    const ids = links.map(a => document.querySelector(a.getAttribute('href')));
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        const i = ids.indexOf(e.target);
+        if(i>=0){
+          if(e.isIntersecting){ links[i].classList.add('active'); }
+          else { links[i].classList.remove('active'); }
+        }
+      })
+    }, { rootMargin: '-60% 0px -35% 0px', threshold:[0,1] });
+    ids.forEach(s=> s && io.observe(s));
+
+    // Theme toggle
+    function toggleTheme(){
+      document.body.classList.toggle('light');
+      localStorage.setItem('prefersLight', document.body.classList.contains('light'));
+    }
+    (function(){
+      const pref = localStorage.getItem('prefersLight');
+      if(pref === 'true'){ document.body.classList.add('light'); }
+      document.getElementById('yr').textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
